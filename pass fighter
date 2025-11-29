@@ -1,0 +1,52 @@
+import tkinter as tk
+import string
+
+def check_strength():
+    password = entry.get()
+    length = len(password)
+
+    has_upper = any(c.isupper() for c in password)
+    has_lower = any(c.islower() for c in password)
+    has_digit = any(c.isdigit() for c in password)
+    has_special = any(c in string.punctuation for c in password)
+
+    score = 0
+
+    # length score
+    if length >= 8:
+        score += 1
+    if length >= 12:
+        score += 1
+
+    # character type score
+    if has_upper: score += 1
+    if has_lower: score += 1
+    if has_digit: score += 1
+    if has_special: score += 1
+
+    # show result based on score
+    if length == 0:
+        result_label.config(text="Please enter a password", fg='yellow', bg="#F5F5DC")
+    elif score <= 2:
+        result_label.config(text="This is an unsafe password", fg='white', bg='red')
+    elif score == 3:
+        result_label.config(text="This is a weak password", fg='black', bg='orange')
+    elif score == 4:
+        result_label.config(text="This is a good password", fg='black',_
+
+                            Window = tk.Tk()
+                            Window.title("PassFighter")
+                            window.geometry("400x400")
+                            window.config(bg="#1e1e1e")
+label = tk.Label(window, text="Enter password:",bg="#1e1e1e",fg="white",font("Arial",12))
+label.pack(pady=10)
+
+ entry = tk.Entry(window, width=30, show="*", bg="#333333", fg="white")
+entry.pack()
+
+                            check_button=tk.Button(window,text="CheckStrength",bg="#4a90e2",fg="white",command=check_strength)
+        check_button.pack(pady=15)
+result_label = tk.Label(window, text="", font=("Arial", 12), bg="#1e1e1e", fg="white")
+result_label.pack(pady=15)
+
+window.mainloop()
